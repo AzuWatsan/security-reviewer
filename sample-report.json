@@ -1,0 +1,381 @@
+{
+  "generatedAt": "2026-06-13T04:37:42.954Z",
+  "targetPath": "/tmp/test-project",
+  "summary": {
+    "total": 21,
+    "high": 11,
+    "medium": 4,
+    "low": 4,
+    "info": 2
+  },
+  "scanners": [
+    {
+      "scannerName": "Secret Scanner",
+      "findings": [
+        {
+          "severity": "medium",
+          "category": "secret",
+          "filePath": "/tmp/test-project/.env",
+          "lineNumber": 0,
+          "message": ".envファイルが存在します: .env",
+          "recommendation": ".gitignoreに追加されているか確認してください。.env.exampleを代わりにコミットすることを推奨します"
+        },
+        {
+          "severity": "high",
+          "category": "secret",
+          "filePath": "/tmp/test-project/.env",
+          "lineNumber": 1,
+          "message": "データベース接続文字列に認証情報が含まれています",
+          "recommendation": "接続文字列を環境変数で管理し、認証情報をコードに含めないでください"
+        },
+        {
+          "severity": "high",
+          "category": "secret",
+          "filePath": "/tmp/test-project/src/app.ts",
+          "lineNumber": 2,
+          "message": "Google API Key が検出されました",
+          "recommendation": "Google Cloud Consoleでキーを制限・無効化し、環境変数で管理してください"
+        },
+        {
+          "severity": "medium",
+          "category": "secret",
+          "filePath": "/tmp/test-project/src/app.ts",
+          "lineNumber": 2,
+          "message": "パスワードまたはシークレットの直接代入が疑われます",
+          "recommendation": "環境変数（process.env）またはシークレット管理サービスを使用し、コードにハードコードしないでください"
+        },
+        {
+          "severity": "high",
+          "category": "secret",
+          "filePath": "/tmp/test-project/src/app.ts",
+          "lineNumber": 3,
+          "message": "GitHub Personal Access Token が検出されました",
+          "recommendation": "トークンを即座にGitHubで無効化し、環境変数または Secrets Manager を使用してください"
+        },
+        {
+          "severity": "high",
+          "category": "secret",
+          "filePath": "/tmp/test-project/src/app.ts",
+          "lineNumber": 4,
+          "message": "Slack Incoming Webhook URL が検出されました",
+          "recommendation": "Webhookを再生成し、ソースコードに直接埋め込まないでください"
+        }
+      ],
+      "skipped": false
+    },
+    {
+      "scannerName": "Dangerous Code Scanner",
+      "findings": [
+        {
+          "severity": "high",
+          "category": "dangerous-code",
+          "filePath": "/tmp/test-project/src/app.ts",
+          "lineNumber": 8,
+          "message": "eval() の使用が検出されました",
+          "recommendation": "eval()はXSSや任意コード実行の危険があります。JSON.parse()、Function コンストラクタの代替手段、またはAST解析ライブラリの使用を検討してください"
+        },
+        {
+          "severity": "high",
+          "category": "dangerous-code",
+          "filePath": "/tmp/test-project/src/app.ts",
+          "lineNumber": 9,
+          "message": "document.write() の使用が検出されました",
+          "recommendation": "XSSおよびパフォーマンス問題の原因になります。DOM操作メソッド（createElement等）を使用してください"
+        },
+        {
+          "severity": "high",
+          "category": "dangerous-code",
+          "filePath": "/tmp/test-project/src/app.ts",
+          "lineNumber": 17,
+          "message": "localStorage/sessionStorage に認証情報を保存している可能性があります",
+          "recommendation": "トークン・認証情報のLocalStorage保存はXSSで盗取されます。httpOnly Cookieまたはサーバーサイドセッション管理に切り替えてください"
+        }
+      ],
+      "skipped": false
+    },
+    {
+      "scannerName": "Dependency Scanner",
+      "findings": [
+        {
+          "severity": "medium",
+          "category": "dependency",
+          "filePath": "/tmp/test-project/package.json",
+          "lineNumber": 0,
+          "message": "axios のバージョンが固定されていません: \"*\"",
+          "recommendation": "具体的なバージョン（例: ^1.2.3）を指定してください。package-lock.jsonをコミットすることも推奨します"
+        },
+        {
+          "severity": "high",
+          "category": "dependency",
+          "filePath": "/tmp/test-project/package.json",
+          "lineNumber": 0,
+          "message": "package.json scripts に curl | sh パターンが含まれています (scripts.setup)",
+          "recommendation": "外部スクリプトのパイプ実行はサプライチェーン攻撃のリスクがあります。スクリプトを手動で確認してからローカルに保存して実行してください"
+        },
+        {
+          "severity": "info",
+          "category": "dependency",
+          "filePath": "/tmp/test-project/package.json",
+          "lineNumber": 0,
+          "message": "package-lock.json が存在しないため npm audit をスキップしました",
+          "recommendation": "npm install を実行して package-lock.json を生成し、npm audit を手動で実行してください"
+        }
+      ],
+      "skipped": false
+    },
+    {
+      "scannerName": "GitHub Actions Scanner",
+      "findings": [
+        {
+          "severity": "high",
+          "category": "github-actions",
+          "filePath": "/tmp/test-project/.github/workflows/ci.yml",
+          "lineNumber": 3,
+          "message": "pull_request_target トリガーが検出されました",
+          "recommendation": "pull_request_target はフォークのPRからもシークレットにアクセスできるため危険です。通常は pull_request を使用し、pull_request_target が必要な場合は信頼性確認後のみシークレットを使用してください"
+        },
+        {
+          "severity": "high",
+          "category": "github-actions",
+          "filePath": "/tmp/test-project/.github/workflows/ci.yml",
+          "lineNumber": 9,
+          "message": "secrets の値を echo しているパターンが検出されました",
+          "recommendation": "シークレットをechoするとログに出力されます。シークレットの値を直接出力するコードを削除してください"
+        },
+        {
+          "severity": "high",
+          "category": "github-actions",
+          "filePath": "/tmp/test-project/.github/workflows/ci.yml",
+          "lineNumber": 10,
+          "message": "curl | sh パターンが検出されました",
+          "recommendation": "外部スクリプトを直接パイプ実行するのは危険です。スクリプトをリポジトリ内に保存するか、SHA固定のアクションを使用してください"
+        },
+        {
+          "severity": "info",
+          "category": "github-actions",
+          "filePath": "/tmp/test-project/.github/workflows",
+          "lineNumber": 0,
+          "message": "1 件のワークフローファイルを確認しました",
+          "recommendation": "定期的にアクションのバージョンを確認し、依存アクションを最新の安全なバージョンに保ってください"
+        }
+      ],
+      "skipped": false
+    },
+    {
+      "scannerName": "Privacy Keyword Scanner",
+      "findings": [
+        {
+          "severity": "low",
+          "category": "privacy",
+          "filePath": "/tmp/test-project/src/app.ts",
+          "lineNumber": 21,
+          "message": "個人情報・認証関連キーワードが検出されました: email",
+          "recommendation": "メールアドレスの取り扱いにはプライバシーポリシーへの明記と適切な暗号化・アクセス制御が必要です"
+        },
+        {
+          "severity": "low",
+          "category": "privacy",
+          "filePath": "/tmp/test-project/src/app.ts",
+          "lineNumber": 22,
+          "message": "個人情報・認証関連キーワードが検出されました: phone",
+          "recommendation": "電話番号は個人情報です。収集・保存には法的根拠と適切な保護措置が必要です"
+        },
+        {
+          "severity": "low",
+          "category": "privacy",
+          "filePath": "/tmp/test-project/src/app.ts",
+          "lineNumber": 23,
+          "message": "個人情報・認証関連キーワードが検出されました: address",
+          "recommendation": "住所情報は個人情報です。必要最小限の収集に留め、適切に保護してください"
+        },
+        {
+          "severity": "medium",
+          "category": "privacy",
+          "filePath": "/tmp/test-project/src/app.ts",
+          "lineNumber": 24,
+          "message": "個人情報・認証関連キーワードが検出されました: password",
+          "recommendation": "パスワードの取り扱いを確認してください。フロントエンドでのハッシュ化は不十分です。サーバーサイドでのbcrypt等による適切なハッシュ化が必要です"
+        },
+        {
+          "severity": "low",
+          "category": "privacy",
+          "filePath": "/tmp/test-project/src/app.ts",
+          "lineNumber": 27,
+          "message": "個人情報・認証関連キーワードが検出されました: email",
+          "recommendation": "メールアドレスの取り扱いにはプライバシーポリシーへの明記と適切な暗号化・アクセス制御が必要です"
+        }
+      ],
+      "skipped": false
+    }
+  ],
+  "findings": [
+    {
+      "severity": "high",
+      "category": "secret",
+      "filePath": "/tmp/test-project/.env",
+      "lineNumber": 1,
+      "message": "データベース接続文字列に認証情報が含まれています",
+      "recommendation": "接続文字列を環境変数で管理し、認証情報をコードに含めないでください"
+    },
+    {
+      "severity": "high",
+      "category": "secret",
+      "filePath": "/tmp/test-project/src/app.ts",
+      "lineNumber": 2,
+      "message": "Google API Key が検出されました",
+      "recommendation": "Google Cloud Consoleでキーを制限・無効化し、環境変数で管理してください"
+    },
+    {
+      "severity": "high",
+      "category": "secret",
+      "filePath": "/tmp/test-project/src/app.ts",
+      "lineNumber": 3,
+      "message": "GitHub Personal Access Token が検出されました",
+      "recommendation": "トークンを即座にGitHubで無効化し、環境変数または Secrets Manager を使用してください"
+    },
+    {
+      "severity": "high",
+      "category": "secret",
+      "filePath": "/tmp/test-project/src/app.ts",
+      "lineNumber": 4,
+      "message": "Slack Incoming Webhook URL が検出されました",
+      "recommendation": "Webhookを再生成し、ソースコードに直接埋め込まないでください"
+    },
+    {
+      "severity": "high",
+      "category": "dangerous-code",
+      "filePath": "/tmp/test-project/src/app.ts",
+      "lineNumber": 8,
+      "message": "eval() の使用が検出されました",
+      "recommendation": "eval()はXSSや任意コード実行の危険があります。JSON.parse()、Function コンストラクタの代替手段、またはAST解析ライブラリの使用を検討してください"
+    },
+    {
+      "severity": "high",
+      "category": "dangerous-code",
+      "filePath": "/tmp/test-project/src/app.ts",
+      "lineNumber": 9,
+      "message": "document.write() の使用が検出されました",
+      "recommendation": "XSSおよびパフォーマンス問題の原因になります。DOM操作メソッド（createElement等）を使用してください"
+    },
+    {
+      "severity": "high",
+      "category": "dangerous-code",
+      "filePath": "/tmp/test-project/src/app.ts",
+      "lineNumber": 17,
+      "message": "localStorage/sessionStorage に認証情報を保存している可能性があります",
+      "recommendation": "トークン・認証情報のLocalStorage保存はXSSで盗取されます。httpOnly Cookieまたはサーバーサイドセッション管理に切り替えてください"
+    },
+    {
+      "severity": "high",
+      "category": "dependency",
+      "filePath": "/tmp/test-project/package.json",
+      "lineNumber": 0,
+      "message": "package.json scripts に curl | sh パターンが含まれています (scripts.setup)",
+      "recommendation": "外部スクリプトのパイプ実行はサプライチェーン攻撃のリスクがあります。スクリプトを手動で確認してからローカルに保存して実行してください"
+    },
+    {
+      "severity": "high",
+      "category": "github-actions",
+      "filePath": "/tmp/test-project/.github/workflows/ci.yml",
+      "lineNumber": 3,
+      "message": "pull_request_target トリガーが検出されました",
+      "recommendation": "pull_request_target はフォークのPRからもシークレットにアクセスできるため危険です。通常は pull_request を使用し、pull_request_target が必要な場合は信頼性確認後のみシークレットを使用してください"
+    },
+    {
+      "severity": "high",
+      "category": "github-actions",
+      "filePath": "/tmp/test-project/.github/workflows/ci.yml",
+      "lineNumber": 9,
+      "message": "secrets の値を echo しているパターンが検出されました",
+      "recommendation": "シークレットをechoするとログに出力されます。シークレットの値を直接出力するコードを削除してください"
+    },
+    {
+      "severity": "high",
+      "category": "github-actions",
+      "filePath": "/tmp/test-project/.github/workflows/ci.yml",
+      "lineNumber": 10,
+      "message": "curl | sh パターンが検出されました",
+      "recommendation": "外部スクリプトを直接パイプ実行するのは危険です。スクリプトをリポジトリ内に保存するか、SHA固定のアクションを使用してください"
+    },
+    {
+      "severity": "medium",
+      "category": "secret",
+      "filePath": "/tmp/test-project/.env",
+      "lineNumber": 0,
+      "message": ".envファイルが存在します: .env",
+      "recommendation": ".gitignoreに追加されているか確認してください。.env.exampleを代わりにコミットすることを推奨します"
+    },
+    {
+      "severity": "medium",
+      "category": "secret",
+      "filePath": "/tmp/test-project/src/app.ts",
+      "lineNumber": 2,
+      "message": "パスワードまたはシークレットの直接代入が疑われます",
+      "recommendation": "環境変数（process.env）またはシークレット管理サービスを使用し、コードにハードコードしないでください"
+    },
+    {
+      "severity": "medium",
+      "category": "dependency",
+      "filePath": "/tmp/test-project/package.json",
+      "lineNumber": 0,
+      "message": "axios のバージョンが固定されていません: \"*\"",
+      "recommendation": "具体的なバージョン（例: ^1.2.3）を指定してください。package-lock.jsonをコミットすることも推奨します"
+    },
+    {
+      "severity": "medium",
+      "category": "privacy",
+      "filePath": "/tmp/test-project/src/app.ts",
+      "lineNumber": 24,
+      "message": "個人情報・認証関連キーワードが検出されました: password",
+      "recommendation": "パスワードの取り扱いを確認してください。フロントエンドでのハッシュ化は不十分です。サーバーサイドでのbcrypt等による適切なハッシュ化が必要です"
+    },
+    {
+      "severity": "low",
+      "category": "privacy",
+      "filePath": "/tmp/test-project/src/app.ts",
+      "lineNumber": 21,
+      "message": "個人情報・認証関連キーワードが検出されました: email",
+      "recommendation": "メールアドレスの取り扱いにはプライバシーポリシーへの明記と適切な暗号化・アクセス制御が必要です"
+    },
+    {
+      "severity": "low",
+      "category": "privacy",
+      "filePath": "/tmp/test-project/src/app.ts",
+      "lineNumber": 22,
+      "message": "個人情報・認証関連キーワードが検出されました: phone",
+      "recommendation": "電話番号は個人情報です。収集・保存には法的根拠と適切な保護措置が必要です"
+    },
+    {
+      "severity": "low",
+      "category": "privacy",
+      "filePath": "/tmp/test-project/src/app.ts",
+      "lineNumber": 23,
+      "message": "個人情報・認証関連キーワードが検出されました: address",
+      "recommendation": "住所情報は個人情報です。必要最小限の収集に留め、適切に保護してください"
+    },
+    {
+      "severity": "low",
+      "category": "privacy",
+      "filePath": "/tmp/test-project/src/app.ts",
+      "lineNumber": 27,
+      "message": "個人情報・認証関連キーワードが検出されました: email",
+      "recommendation": "メールアドレスの取り扱いにはプライバシーポリシーへの明記と適切な暗号化・アクセス制御が必要です"
+    },
+    {
+      "severity": "info",
+      "category": "dependency",
+      "filePath": "/tmp/test-project/package.json",
+      "lineNumber": 0,
+      "message": "package-lock.json が存在しないため npm audit をスキップしました",
+      "recommendation": "npm install を実行して package-lock.json を生成し、npm audit を手動で実行してください"
+    },
+    {
+      "severity": "info",
+      "category": "github-actions",
+      "filePath": "/tmp/test-project/.github/workflows",
+      "lineNumber": 0,
+      "message": "1 件のワークフローファイルを確認しました",
+      "recommendation": "定期的にアクションのバージョンを確認し、依存アクションを最新の安全なバージョンに保ってください"
+    }
+  ]
+}
